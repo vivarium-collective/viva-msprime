@@ -1,0 +1,21 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "viva-msprime"
+version = "0.1.0"
+description = "Process-bigraph bridge to msprime — coalescent population-genetic simulation (ancestry + mutations) with standard summary statistics."
+requires-python = ">=3.10"
+dependencies = [
+    "bigraph-schema>=0.0.60",
+    "process-bigraph>=0.0.66",
+    "msprime>=1.3",
+    "numpy",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.4"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["viva_msprime"]
